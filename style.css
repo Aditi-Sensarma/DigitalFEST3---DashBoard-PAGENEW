@@ -1,0 +1,226 @@
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #000; 
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: #000; 
+}
+.bg-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2); 
+}
+.bg-stars iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: none; 
+}
+
+
+
+header {
+  text-align: center;
+  background: #001F3F;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  z-index: 1; 
+  backdrop-filter: blur(10px);
+  padding: 20px 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 3em;
+  letter-spacing: .05em;
+}
+
+.announcement {
+  max-width: 1000px;
+  margin: 12px auto 0;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.announcement marquee {
+  color: #fff;
+  padding: 6px 10px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+
+nav {
+  background: rgba(0,0,0,0.85);
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  z-index: 1; 
+}
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: color 0.2s ease;
+}
+nav a:hover {
+  color: #aaa;
+}
+
+
+.smd-dashboard { 
+  position: relative; 
+  z-index: 1; 
+  padding: 20px 12px 40px; 
+  background: rgba(0,0,0,0.6);
+}
+
+.smd-wrap { 
+  max-width: 1100px; 
+  margin: 0 auto; 
+}
+
+.smd-row { 
+  display: grid; 
+  grid-template-columns: repeat(12, 1fr); 
+  gap: 12px; 
+  margin-bottom: 12px; 
+}
+
+.smd-card { 
+  grid-column: span 12; 
+  background: rgba(255,255,255,0.06); 
+  border: 1px solid rgba(255,255,255,0.12); 
+  border-radius: 10px; 
+  padding: 14px; 
+  backdrop-filter: blur(4px);
+}
+
+
+.smd-kpis .smd-card { grid-column: span 3; }
+@media (max-width: 900px){ .smd-kpis .smd-card { grid-column: span 6; } }
+@media (max-width: 540px){ .smd-kpis .smd-card { grid-column: span 12; } }
+
+.smd-kpi-top { color:#cfd8ff; font-weight:600; margin-bottom:8px; }
+.smd-kpi-val { font-size:2rem; font-weight:800; }
+
+.smd-title { 
+  font-weight:700; 
+  margin-bottom:10px; 
+  color:#e9ecff; 
+  letter-spacing:.02em; 
+}
+
+.smd-bars { 
+  height: 170px; 
+  display: flex; 
+  align-items: flex-end; 
+  gap: 10px; 
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-radius:8px; 
+  padding:10px; 
+}
+
+.smd-bar { 
+  flex: 1; 
+  background: linear-gradient(180deg, #8fb3ff, #2f6be0); 
+  border-radius:6px 6px 0 0; 
+  position: relative; 
+  transition: height .4s ease; 
+}
+
+.smd-bar span { 
+  position: absolute; 
+  bottom: -22px; 
+  left: 0; right: 0; 
+  text-align: center; 
+  font-size: .85rem; 
+  color: #cbd3ff; 
+}
+
+
+.smd-alerts { list-style:none; padding:0; margin:0; }
+.smd-alert { 
+  padding:10px; 
+  margin-bottom:8px; 
+  background: rgba(255,255,255,0.05); 
+  border-left: 4px solid #2f6be0; 
+  border-radius:6px; 
+}
+
+
+.smd-actions { display:flex; justify-content:flex-end; margin-top:8px; }
+.smd-btn { 
+  appearance: none; 
+  border:0; 
+  padding:10px 14px; 
+  border-radius: 999px; 
+  background: linear-gradient(to right, #6a5acd, #8a2be2); 
+  color:#fff; 
+  font-weight:700; 
+  cursor:pointer; 
+  transition: transform 0.2s, background 0.2s;
+}
+
+
+
+
+.smd-row:nth-of-type(2) .smd-card { grid-column: span 6; }
+@media (max-width: 900px){ .smd-row:nth-of-type(2) .smd-card { grid-column: span 12; } }
+
+
+
+footer {
+    background: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 60px;
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 30px;
+}
+
+.footer-section {
+    width: 48%; 
+}
+
+.footer-section h3 {
+    color: #4C8AFF; 
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.footer-section p, .footer-section a {
+    color: #b0b0b0;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.footer-section a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #888;
+}
